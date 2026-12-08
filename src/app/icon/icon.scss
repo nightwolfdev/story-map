@@ -1,0 +1,22 @@
+svg {
+    display: inline-block;
+    height: 16px;
+    vertical-align: middle;
+    width: 16px;
+
+    &.triangle-down {
+        transform: rotate(90deg);
+    }
+
+    &.triangle-left {
+        transform: rotate(180deg);
+    }
+
+    &.triangle-right {
+        transform: rotate(0deg);
+    }
+
+    &.triangle-up {
+        transform: rotate(-90deg);
+    }
+}

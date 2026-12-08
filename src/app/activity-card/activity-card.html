@@ -1,0 +1,36 @@
+<div class="activity">
+    <span
+        appSelectAll
+        class="description"
+        [appEditable]="activity().description"
+        [textContent]="activity().description"
+        (saved)="activityUpdated.emit($event)"></span>
+
+    <div class="actions">
+        <button
+            title="Add Step"
+            (click)="stepAdded.emit()">
+            <app-icon shape="plus" />
+        </button>
+
+        <div>
+            <button
+                title="Move Activity Left"
+                [disabled]="!canMoveLeft()"
+                (click)="activityMoved.emit(-1)">
+                <app-icon shape="triangle" triangleDirection="left" />
+            </button>
+            <button
+                title="Move Activity Right"
+                [disabled]="!canMoveRight()"
+                (click)="activityMoved.emit(1)">
+                <app-icon shape="triangle" triangleDirection="right" />
+            </button>
+            <button
+                title="Remove Activity"
+                (click)="activityRemoved.emit()">
+                <app-icon shape="x" />
+            </button>
+        </div>
+    </div>
+</div>

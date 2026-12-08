@@ -1,1 +1,21 @@
-/* You can add global styles to this file, and also import other style files */
+html,
+body {
+    height: 100%;
+}
+
+body {
+    background-color: #fcfcfc;
+    font-family: sans-serif;
+    margin: 0;
+}
+
+button {
+    background-color: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 8px;
+
+    &:hover {
+        cursor: pointer;
+    }
+}

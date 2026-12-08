@@ -1,0 +1,85 @@
+.story-map-container {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+
+    .story-map-toolbar {
+        align-items: center;
+        background-color: #190e3d;
+        color: #ede7ff;
+        display: flex;
+        flex: 0 0 auto;
+        justify-content: space-between;
+        padding: 8px 16px;
+
+        h1 {
+            border: 1px dashed transparent;
+            font-size: large;
+            font-weight: 700;
+
+            &:focus-visible,
+            &:hover {
+                border-color: #ede7ff;
+                outline: none;
+            }
+
+            &::selection,
+            *::selection {
+                background-color: #ede7ff;
+                color: #190e3d;
+            }          
+        }
+
+        button {
+            background-color: #ede7ff;
+            color: #190e3d;
+
+            &:hover {
+                background-color: #e1d7fe;
+            }
+        }
+    }
+
+    .story-map {
+        flex: 1 1 0;
+        min-height: 0;
+        min-width: 0;
+        overflow: auto;
+        padding: 16px;        
+
+        .story-map-grid {
+            display: grid;
+            gap: 8px 16px;
+            grid-auto-flow: column;
+            grid-template-rows: auto auto 1fr;
+            width: max-content;
+
+            .activity-group {
+                display: grid;
+                gap: 8px;
+                grid-row: span 3;
+                grid-template-rows: subgrid;
+            }
+
+            .activity-header {
+                display: block;
+                grid-column: 1 / -1;
+                grid-row: 1;
+            }
+
+            .step-column {
+                display: grid;
+                grid-row: 2 / span 2;
+                grid-template-rows: subgrid;
+            }
+
+            .task-column {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                min-height: 120px;
+            }
+        }
+    }
+}

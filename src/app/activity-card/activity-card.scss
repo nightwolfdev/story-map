@@ -1,0 +1,49 @@
+$darkColor: #190e3d;
+$lightColor: #ede7ff;
+
+.activity {
+    align-items: center;
+    background-color: $lightColor;
+    border: 1px solid $darkColor;
+    border-radius: 4px;
+    color: $darkColor;
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    padding: 8px; 
+
+    .actions {
+        display: flex;
+        gap: 16px;
+
+        button {
+            background-color: $lightColor;
+            color: $darkColor;
+
+            &:disabled {
+                color: #c6b6f5;
+            }
+
+            &:hover {
+                background-color: #e1d7fe;
+            }
+        }
+    }
+
+    .description {
+        border: 1px dashed transparent;
+        flex: 1;
+
+        &:focus-visible,
+        &:hover {
+            border-color: $darkColor;
+            outline: none;
+        }
+
+        &::selection,
+        *::selection {
+            background-color: $darkColor;
+            color: $lightColor;
+        }
+    }
+}

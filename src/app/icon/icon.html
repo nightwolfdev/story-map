@@ -1,0 +1,38 @@
+@switch(shape()) {
+    @case ('plus') {
+        <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round">
+            <path d="M12 5v14M5 12h14" />
+        </svg>
+    }
+
+    @case ('triangle') {
+        <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="currentColor"
+            [class]="triangleClass()">
+            <path d="M8 5v14l11-7z" />
+        </svg>
+    }
+
+    @case ('x') {
+        <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round">
+            <path d="m18 6-12 12M6 6l12 12" />
+        </svg>
+    }
+}

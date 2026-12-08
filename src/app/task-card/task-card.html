@@ -1,0 +1,30 @@
+<div class="story">
+    <span
+        appSelectAll
+        class="description"
+        [appEditable]="task().description"
+        [textContent]="task().description"
+        (saved)="taskUpdated.emit($event)"></span>
+
+    <div class="actions">
+        <div>
+            <button
+                title="Move Task Up"
+                [disabled]="!canMoveUp()"
+                (click)="taskMoved.emit(-1)">
+                <app-icon shape="triangle" triangleDirection="up" />
+            </button>
+            <button
+                title="Move Task Down"
+                [disabled]="!canMoveDown()"
+                (click)="taskMoved.emit(1)">
+                <app-icon shape="triangle" triangleDirection="down" />    
+            </button>
+            <button
+                title="Remove Task"
+                (click)="taskRemoved.emit()">
+                <app-icon shape="x" />
+            </button>
+        </div>
+    </div>
+</div>

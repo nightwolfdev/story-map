@@ -1,10 +1,16 @@
 {
   "name": "story-map",
-  "version": "0.0.0",
+  "description": "Visualize your user journey, prioritize your backlog, and plan better releases by creating story maps!",
+  "keywords": ["api", "angular", "story map", "agile", "typescript", "rxjs"],
+  "author": {
+    "name": "NightWolf Software Development",
+    "url": "https://nightwolf.dev"
+  },   
+  "version": "1.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
+    "start": "ng serve -o",
+    "build": "ng build --base-href /story-map/",
     "watch": "ng build --watch --configuration development"
   },
   "private": true,

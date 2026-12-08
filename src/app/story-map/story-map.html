@@ -1,0 +1,64 @@
+<div class="story-map-container">
+    <div class="story-map-toolbar">
+        <h1
+            appSelectAll
+            [appEditable]="title()"
+            [textContent]="title()"
+            (saved)="updateTitle($event)"></h1>
+
+        <nav>
+            <button
+                title="Add Activity"
+                (click)="addActivity()">
+                <app-icon shape="plus" />
+                Add Activity    
+            </button>
+        </nav>
+    </div>
+
+    <div class="story-map">
+        <div class="story-map-grid">
+            @for (activity of activities(); track activity.id; let first = $first; let last = $last) {
+                <section class="activity-group" [style.grid-template-columns]="'repeat('+(activity.steps.length || 1)+', minmax(300px, 1fr))'">
+                    <app-activity-card
+                        class="activity-header"
+                        [activity]="activity"
+                        [canMoveLeft]="!first"
+                        [canMoveRight]="!last"
+                        (activityMoved)="moveActivity(activity.id, $event)"
+                        (activityRemoved)="removeActivity(activity.id)"
+                        (activityUpdated)="updateActivity(activity.id, $event)"
+                        (stepAdded)="addStep(activity.id)"
+                    />
+
+                    @for (step of activity.steps; track step.id; let first = $first; let last = $last) {
+                        <div class="step-column">
+                            <app-step-card
+                                [canMoveLeft]="!first"
+                                [canMoveRight]="!last"
+                                [step]="step"
+                                (stepMoved)="moveStep(activity.id, step.id, $event)"
+                                (stepRemoved)="removeStep(activity.id, step.id)"
+                                (stepUpdated)="updateStep(activity.id, step.id, $event)"
+                                (taskAdded)="addTask(activity.id, step.id)"
+                            />
+                            
+                            <div class="task-column">
+                                @for (task of step.tasks; track task.id; let first = $first; let last = $last) {
+                                    <app-task-card
+                                        [canMoveDown]="!last"
+                                        [canMoveUp]="!first"
+                                        [task]="task"
+                                        (taskMoved)="moveTask(activity.id, step.id, task.id, $event)"
+                                        (taskRemoved)="removeTask(activity.id, step.id, task.id)"
+                                        (taskUpdated)="updateTask(activity.id, step.id, task.id, $event)"
+                                    />
+                                }
+                            </div>
+                        </div>
+                    }
+                </section>
+            }
+        </div>
+    </div>
+</div>
