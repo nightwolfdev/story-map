@@ -6,6 +6,12 @@ export interface Activity {
     steps: Step[];
 }
 
+export interface DataExport {
+    activities: Activity[];
+    title: string;
+    version: number;
+}
+
 export interface Step {
     description: string;
     id: string;
@@ -35,6 +41,11 @@ export class StoryMapStore {
 
     private patchStep(activityId: string, stepId: string, fn: (t: Step) => Step) {
         this.patchActivity(activityId, activity => ({ ...activity, steps: activity.steps.map(step => step.id === stepId ? fn(step) : step) }));
+    }
+
+    load(data: DataExport) {
+        this._activities.set(data.activities)
+        this._title.set(data.title);
     }
 
     // ===== Title =====

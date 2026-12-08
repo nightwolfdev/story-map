@@ -9,10 +9,15 @@
         <nav>
             <button
                 title="Add Activity"
+                type="button"
                 (click)="addActivity()">
                 <app-icon shape="plus" />
                 Add Activity    
             </button>
+            <div>
+                <button type="button" (click)="export()">Export</button>
+                <button type="button" (click)="fileInput.click()">Import</button>
+            </div>
         </nav>
     </div>
 
@@ -62,3 +67,11 @@
         </div>
     </div>
 </div>
+
+<input
+    #fileInput
+    accept=".json,application/json"
+    type="file"
+    hidden
+    (change)="onFileSelected($event)"
+/>

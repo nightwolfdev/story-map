@@ -2,9 +2,10 @@ import { Component, inject } from '@angular/core';
 
 import { ActivityCard } from '../activity-card/activity-card';
 import { Icon } from '../icon/icon';
+import { Data } from '../shared/data';
 import { EditableDirective } from '../shared/editable.directive';
 import { SelectAllDirective } from '../shared/select-all.directive';
-import { StoryMapStore } from '../shared/story-map.store';
+import { DataExport, StoryMapStore } from '../shared/story-map.store';
 import { StepCard } from '../step-card/step-card';
 import { TaskCard } from '../task-card/task-card';
 
@@ -15,10 +16,34 @@ import { TaskCard } from '../task-card/task-card';
     templateUrl: './story-map.html',
 })
 export class StoryMap {
+    private readonly data = inject(Data);
     private readonly store = inject(StoryMapStore);
 
     readonly activities = this.store.activities;
     readonly title = this.store.title;
+
+    // ===== Data =====
+
+    export() {
+        this.data.export({ activities: this.activities(), title: this.title(), version: 1 }, this.title());
+    }
+
+    async onFileSelected(event: Event) {
+        const input = event.target as HTMLInputElement;
+        const file = input.files?.[0];
+
+        if (!file) return;
+
+        try {
+            const data = await this.data.import(file);
+            this.store.load(data as DataExport);
+        } catch (e) {
+            alert(`Sorry, unable to import file:\n${e}`);
+            console.error('Unable to import file.', e);
+        } finally {
+            input.value = '';
+        }
+    }
 
     // ===== Title =====
 

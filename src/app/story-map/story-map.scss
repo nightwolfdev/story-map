@@ -31,12 +31,18 @@
             }          
         }
 
-        button {
-            background-color: #ede7ff;
-            color: #190e3d;
+        nav {
+            display: flex;
+            gap: 16px;
 
-            &:hover {
-                background-color: #e1d7fe;
+            button {
+                background-color: #ede7ff;
+                color: #190e3d;
+                margin-left: 8px;
+
+                &:hover {
+                    background-color: #e1d7fe;
+                }
             }
         }
     }
