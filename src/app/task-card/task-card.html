@@ -7,6 +7,12 @@
         (saved)="taskUpdated.emit($event)"></span>
 
     <div class="actions">
+        <button
+            title="Add Task"
+            (click)="taskAdded.emit()">
+            <app-icon shape="plus" />
+        </button>
+
         <div>
             <button
                 title="Move Task Up"
@@ -22,6 +28,7 @@
             </button>
             <button
                 title="Remove Task"
+                [disabled]="!canMoveUp()"
                 (click)="taskRemoved.emit()">
                 <app-icon shape="x" />
             </button>

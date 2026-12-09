@@ -16,8 +16,8 @@ export class StepCard {
     canMoveRight = input(false);
     step = input.required<Step>();
 
+    stepAdded = output<void>();
     stepMoved = output<-1 | 1>();
     stepRemoved = output<void>();
     stepUpdated = output<string>();
-    taskAdded = output<void>();
 }

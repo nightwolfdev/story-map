@@ -16,8 +16,8 @@ export class ActivityCard {
     canMoveLeft = input(false);
     canMoveRight = input(false);
 
+    activityAdded = output<void>();
     activityMoved = output<-1 | 1>();
     activityRemoved = output<void>();
     activityUpdated = output<string>();
-    stepAdded = output<void>();
 }

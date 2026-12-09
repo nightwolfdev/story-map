@@ -8,8 +8,8 @@
 
     <div class="actions">
         <button
-            title="Add Task"
-            (click)="taskAdded.emit()">
+            title="Add Step"
+            (click)="stepAdded.emit()">
             <app-icon shape="plus" />
         </button>
 
@@ -28,6 +28,7 @@
             </button>
             <button
                 title="Remove Step"
+                [disabled]="!canMoveLeft()"
                 (click)="stepRemoved.emit()">
                 <app-icon shape="x" />
             </button>

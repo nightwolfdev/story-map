@@ -16,6 +16,7 @@ export class TaskCard {
     canMoveUp = input(false);
     task = input.required<Task>();
 
+    taskAdded = output<void>();
     taskMoved = output<-1 | 1>();
     taskRemoved = output<void>();
     taskUpdated = output<string>();

@@ -4,20 +4,12 @@
             appSelectAll
             [appEditable]="title()"
             [textContent]="title()"
-            (saved)="updateTitle($event)"></h1>
+            (saved)="updateTitle($event)">
+        </h1>
 
         <nav>
-            <button
-                title="Add Activity"
-                type="button"
-                (click)="addActivity()">
-                <app-icon shape="plus" />
-                Add Activity    
-            </button>
-            <div>
-                <button type="button" (click)="export()">Export</button>
-                <button type="button" (click)="fileInput.click()">Import</button>
-            </div>
+            <button type="button" (click)="export()">Export</button>
+            <button type="button" (click)="fileInput.click()">Import</button>
         </nav>
     </div>
 
@@ -30,10 +22,10 @@
                         [activity]="activity"
                         [canMoveLeft]="!first"
                         [canMoveRight]="!last"
+                        (activityAdded)="addActivity()"
                         (activityMoved)="moveActivity(activity.id, $event)"
                         (activityRemoved)="removeActivity(activity.id)"
                         (activityUpdated)="updateActivity(activity.id, $event)"
-                        (stepAdded)="addStep(activity.id)"
                     />
 
                     @for (step of activity.steps; track step.id; let first = $first; let last = $last) {
@@ -42,10 +34,10 @@
                                 [canMoveLeft]="!first"
                                 [canMoveRight]="!last"
                                 [step]="step"
+                                (stepAdded)="addStep(activity.id)"
                                 (stepMoved)="moveStep(activity.id, step.id, $event)"
                                 (stepRemoved)="removeStep(activity.id, step.id)"
                                 (stepUpdated)="updateStep(activity.id, step.id, $event)"
-                                (taskAdded)="addTask(activity.id, step.id)"
                             />
                             
                             <div class="task-column">
@@ -54,6 +46,7 @@
                                         [canMoveDown]="!last"
                                         [canMoveUp]="!first"
                                         [task]="task"
+                                        (taskAdded)="addTask(activity.id, step.id)"
                                         (taskMoved)="moveTask(activity.id, step.id, task.id, $event)"
                                         (taskRemoved)="removeTask(activity.id, step.id, task.id)"
                                         (taskUpdated)="updateTask(activity.id, step.id, task.id, $event)"
