@@ -12,26 +12,23 @@
             (click)="taskAdded.emit()">
             <app-icon shape="plus" />
         </button>
-
-        <div>
-            <button
-                title="Move Task Up"
-                [disabled]="!canMoveUp()"
-                (click)="taskMoved.emit(-1)">
-                <app-icon shape="triangle" triangleDirection="up" />
-            </button>
-            <button
-                title="Move Task Down"
-                [disabled]="!canMoveDown()"
-                (click)="taskMoved.emit(1)">
-                <app-icon shape="triangle" triangleDirection="down" />    
-            </button>
-            <button
-                title="Remove Task"
-                [disabled]="!canMoveUp()"
-                (click)="taskRemoved.emit()">
-                <app-icon shape="x" />
-            </button>
-        </div>
+        <button
+            title="Move Task Up"
+            [disabled]="!canMoveUp()"
+            (click)="taskMoved.emit(-1)">
+            <app-icon shape="triangle" triangleDirection="up" />
+        </button>
+        <button
+            title="Move Task Down"
+            [disabled]="!canMoveDown()"
+            (click)="taskMoved.emit(1)">
+            <app-icon shape="triangle" triangleDirection="down" />    
+        </button>
+        <button
+            title="Remove Task"
+            [disabled]="!canMoveUp()"
+            (click)="taskRemoved.emit()">
+            <app-icon shape="x" />
+        </button>
     </div>
 </div>

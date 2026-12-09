@@ -12,26 +12,23 @@
             (click)="activityAdded.emit()">
             <app-icon shape="plus" />
         </button>
-
-        <div>
-            <button
-                title="Move Activity Left"
-                [disabled]="!canMoveLeft()"
-                (click)="activityMoved.emit(-1)">
-                <app-icon shape="triangle" triangleDirection="left" />
-            </button>
-            <button
-                title="Move Activity Right"
-                [disabled]="!canMoveRight()"
-                (click)="activityMoved.emit(1)">
-                <app-icon shape="triangle" triangleDirection="right" />
-            </button>
-            <button
-                title="Remove Activity"
-                [disabled]="!canMoveLeft()"
-                (click)="activityRemoved.emit()">
-                <app-icon shape="x" />
-            </button>
-        </div>
+        <button
+            title="Move Activity Left"
+            [disabled]="!canMoveLeft()"
+            (click)="activityMoved.emit(-1)">
+            <app-icon shape="triangle" triangleDirection="left" />
+        </button>
+        <button
+            title="Move Activity Right"
+            [disabled]="!canMoveRight()"
+            (click)="activityMoved.emit(1)">
+            <app-icon shape="triangle" triangleDirection="right" />
+        </button>
+        <button
+            title="Remove Activity"
+            [disabled]="!canMoveLeft()"
+            (click)="activityRemoved.emit()">
+            <app-icon shape="x" />
+        </button>
     </div>
 </div>

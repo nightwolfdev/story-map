@@ -12,26 +12,23 @@
             (click)="stepAdded.emit()">
             <app-icon shape="plus" />
         </button>
-
-        <div>
-            <button
-                title="Move Step Left"
-                [disabled]="!canMoveLeft()"
-                (click)="stepMoved.emit(-1)">
-                <app-icon shape="triangle" triangleDirection="left" />    
-            </button>
-            <button
-                title="Move Step Right"
-                [disabled]="!canMoveRight()"
-                (click)="stepMoved.emit(1)">
-                <app-icon shape="triangle" triangleDirection="right" />
-            </button>
-            <button
-                title="Remove Step"
-                [disabled]="!canMoveLeft()"
-                (click)="stepRemoved.emit()">
-                <app-icon shape="x" />
-            </button>
-        </div>
+        <button
+            title="Move Step Left"
+            [disabled]="!canMoveLeft()"
+            (click)="stepMoved.emit(-1)">
+            <app-icon shape="triangle" triangleDirection="left" />    
+        </button>
+        <button
+            title="Move Step Right"
+            [disabled]="!canMoveRight()"
+            (click)="stepMoved.emit(1)">
+            <app-icon shape="triangle" triangleDirection="right" />
+        </button>
+        <button
+            title="Remove Step"
+            [disabled]="!canMoveLeft()"
+            (click)="stepRemoved.emit()">
+            <app-icon shape="x" />
+        </button>
     </div>
 </div>
