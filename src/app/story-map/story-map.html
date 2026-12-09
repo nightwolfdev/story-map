@@ -15,6 +15,21 @@
 
     <div class="story-map">
         <div class="story-map-grid">
+            <section class="help-group">
+                <div>
+                    <h2 class="activities-help">Activities</h2>
+                    <p>What are the primary things a user wants to accomplish?</p>
+                </div>
+                <div>
+                    <h2 class="steps-help">Steps</h2>
+                    <p>To complete each activity, what small sequential steps will a user encounter?</p>
+                </div>
+                <div>
+                    <h2 class="tasks-help">Tasks</h2>
+                    <p>As as [persona], I want to [task] so that I can [goal].</p>
+                </div>
+            </section>
+
             @for (activity of activities(); track activity.id; let first = $first; let last = $last) {
                 <section class="activity-group" [style.grid-template-columns]="'repeat('+(activity.steps.length || 1)+', minmax(300px, 1fr))'">
                     <app-activity-card

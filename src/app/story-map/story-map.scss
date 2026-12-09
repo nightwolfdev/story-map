@@ -10,6 +10,7 @@
         color: #ede7ff;
         display: flex;
         flex: 0 0 auto;
+        flex-wrap: wrap;
         justify-content: space-between;
         padding: 8px 16px;
 
@@ -49,7 +50,7 @@
         min-height: 0;
         min-width: 0;
         overflow: auto;
-        padding: 16px;        
+        padding: 16px;
 
         .story-map-grid {
             display: grid;
@@ -58,11 +59,34 @@
             grid-template-rows: auto auto 1fr;
             width: max-content;
 
-            .activity-group {
+            .activity-group,
+            .help-group {
                 display: grid;
                 gap: 8px;
                 grid-row: span 3;
                 grid-template-rows: subgrid;
+            }
+
+            .help-group {
+                font-size: 0.9rem;
+                max-width: 200px;
+
+                h2 {
+                    font-size: 0.9rem;
+                    margin-top: 0;
+
+                    &.activities-help {
+                        color: #190e3d;
+                    }
+
+                    &.steps-help {
+                        color: #002233;
+                    }
+
+                    &.tasks-help {
+                        color: #1d1800;
+                    }
+                }
             }
 
             .activity-header {
