@@ -1,11 +1,19 @@
 <div class="story-map-container">
     <div class="story-map-toolbar">
-        <h1
-            appSelectAll
-            [appEditable]="title()"
-            [textContent]="title()"
-            (saved)="updateTitle($event)">
-        </h1>
+        <div class="title">
+            <button
+                title="Open Story Map Outline"
+                type="button"
+                (click)="outlineOpen.set(true)">
+                <app-icon shape="hamburger" />
+            </button>
+            <h1
+                appSelectAll
+                [appEditable]="title()"
+                [textContent]="title()"
+                (saved)="updateTitle($event)">
+            </h1>
+        </div>
 
         <nav>
             <button type="button" (click)="export()">Export</button>
@@ -17,6 +25,12 @@
     </div>
 
     <div class="story-map">
+        <app-story-map-outline
+            [activities]="activities()"
+            [(open)]="outlineOpen"
+            (selected)="onOutlineSelected($event)"
+        />
+
         <div class="story-map-grid">
             @if (help()) {
                 <app-help />
@@ -71,7 +85,7 @@
 <input
     #fileInput
     accept=".json,application/json"
-    type="file"
     hidden
+    type="file"
     (change)="onFileSelected($event)"
 />

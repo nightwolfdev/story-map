@@ -14,22 +14,37 @@
         justify-content: space-between;
         padding: 8px 16px;
 
-        h1 {
-            border: 1px dashed transparent;
-            font-size: large;
-            font-weight: 700;
+        .title {
+            align-items: center;
+            display: flex;
+            gap: 8px;
 
-            &:focus-visible,
-            &:hover {
-                border-color: #ede7ff;
-                outline: none;
+            button {
+                color: #ede7ff;
+
+                &:hover {
+                    color: #190e3d;
+                    background-color: #e1d7fe;
+                }                
             }
 
-            &::selection,
-            *::selection {
-                background-color: #ede7ff;
-                color: #190e3d;
-            }          
+            h1 {
+                border: 1px dashed transparent;
+                font-size: large;
+                font-weight: 700;
+
+                &:focus-visible,
+                &:hover {
+                    border-color: #ede7ff;
+                    outline: none;
+                }
+
+                &::selection,
+                *::selection {
+                    background-color: #ede7ff;
+                    color: #190e3d;
+                }          
+            }            
         }
 
         nav {

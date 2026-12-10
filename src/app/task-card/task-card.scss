@@ -1,7 +1,7 @@
 $darkColor: #1d1800;
 $lightColor: #fcf6d8;
 
-.story {
+.task {
     align-items: center;
     background-color: $lightColor;
     border: 1px solid $darkColor;
@@ -33,6 +33,7 @@ $lightColor: #fcf6d8;
     .description {
         border: 1px dashed transparent;
         flex: 1;
+        max-width: 400px;
 
         &:focus-visible,
         &:hover {

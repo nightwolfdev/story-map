@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, DOCUMENT, inject, signal } from '@angular/core';
 
 import { ActivityCard } from '../activity-card/activity-card';
 import { Help } from '../help/help';
@@ -8,21 +8,44 @@ import { EditableDirective } from '../shared/editable.directive';
 import { SelectAllDirective } from '../shared/select-all.directive';
 import { DataExport, StoryMapStore } from '../shared/story-map.store';
 import { StepCard } from '../step-card/step-card';
+import { StoryMapOutline } from '../story-map-outline/story-map-outline';
 import { TaskCard } from '../task-card/task-card';
 
 @Component({
-    imports: [ActivityCard, EditableDirective, Icon, Help, SelectAllDirective, StepCard, TaskCard],
+    imports: [ActivityCard, EditableDirective, Icon, Help, SelectAllDirective, StepCard, StoryMapOutline, TaskCard],
     selector: 'app-story-map',
     styleUrl: './story-map.scss',
     templateUrl: './story-map.html',
 })
 export class StoryMap {
     private readonly data = inject(Data);
+    private readonly document = inject(DOCUMENT);
     private readonly store = inject(StoryMapStore);
 
     readonly activities = this.store.activities;
     readonly help = signal((localStorage.getItem('storyMapHelp') ?? 'true') === 'true');
+    readonly outlineOpen = signal(false);
     readonly title = this.store.title;
+
+    // ===== Outline =====
+
+    onOutlineSelected(id: string) {
+        this.document.getElementById(id)?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'nearest',
+            inline: 'nearest'
+        });
+    }
+
+    scrollIntoView(type: 'activity' | 'step' | 'task', id: string) {
+        requestAnimationFrame(() => {
+            this.document.getElementById(`${type}-${id}`)?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'nearest',
+                inline: 'nearest'
+            });
+        });
+    }
 
     // ===== Help =====
 
@@ -66,7 +89,8 @@ export class StoryMap {
     // ===== Activities =====
 
     addActivity() {
-        this.store.addActivity();
+        const activity = this.store.addActivity();
+        this.scrollIntoView('activity', activity.id);
     }
 
     moveActivity(activityId: string, direction: -1 | 1) {
@@ -84,7 +108,8 @@ export class StoryMap {
     // ===== Steps =====
 
     addStep(activityId: string) {
-        this.store.addStep(activityId);
+        const step = this.store.addStep(activityId);
+        this.scrollIntoView('step', step.id);
     }
 
     moveStep(activityId: string, taskId: string, direction: -1 | 1) {
@@ -102,7 +127,8 @@ export class StoryMap {
     // ===== Tasks =====
 
     addTask(activityId: string, stepId: string) {
-        this.store.addTask(activityId, stepId);
+        const task = this.store.addTask(activityId, stepId);
+        this.scrollIntoView('task', task.id);
     }
 
     moveTask(activityId: string, stepId: string, taskId: string, direction: -1 | 1) {

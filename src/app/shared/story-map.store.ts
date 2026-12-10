@@ -68,9 +68,10 @@ export class StoryMapStore {
         };
     }
 
-    addActivity() {
+    addActivity(): Activity {
         const activity = this.newActivity();
         this._activities.update(activities => [...activities, activity]);
+        return activity;
     }
 
     moveActivity(activityId: string, direction: -1 | 1) {
@@ -107,9 +108,10 @@ export class StoryMapStore {
         };
     }
 
-    addStep(activityId: string) {
+    addStep(activityId: string): Step {
         const step = this.newStep();
         this.patchActivity(activityId, activity => ({ ...activity, steps: [...activity.steps, step] }));
+        return step;
     }
 
     moveStep(activityId: string, stepId: string, direction: -1 | 1) {
@@ -144,9 +146,10 @@ export class StoryMapStore {
         };
     }
 
-    addTask(activityId: string, stepId: string) {
+    addTask(activityId: string, stepId: string): Task {
         const task = this.newTask();
         this.patchStep(activityId, stepId, step => ({ ...step, tasks: [...step.tasks, task] }));
+        return task;
     }
 
     moveTask(activityId: string, stepId: string, taskId: string, direction: -1 | 1) {

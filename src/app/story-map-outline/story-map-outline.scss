@@ -1,0 +1,75 @@
+.story-map-outline {
+    background: #fcfcfc;
+    border-right: 1px solid #ddd;
+    bottom: 0;
+    box-shadow: 2px 0 8px rgb(0 0 0 / 15%);
+    display: flex;
+    flex-direction: column;
+    left: 0;
+    max-width: 85%;
+    overflow: hidden;
+    padding: 8px;
+    position: fixed;
+    top: 0;
+    transform: translateX(-100%);
+    transition: transform 200ms ease-in-out;
+    width: 300px;
+    z-index: 1000;
+
+    &.open {
+        transform: translateX(0);
+    }
+
+    header {
+        align-items: center;
+        display: flex;
+        flex: 0 0 auto;
+        justify-content: space-between;
+        margin-bottom: 16px;
+
+        h2 {
+            color: #190e3d;
+            font-size: medium;
+            margin: 0;
+        }
+
+        button {
+            color: #190e3d;
+
+            &:hover {
+                background-color: #e1d7fe;
+            }
+        }
+    }
+
+    nav {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        a,
+        a:visited {
+            color: #190e3d;
+            text-decoration: none;
+
+            &:hover {
+                color: #4b3594;
+            }
+        }
+
+        .outline-activity {
+            margin-bottom: 16px;
+        }
+
+        .outline-step {
+            margin-bottom: 8px;
+            margin-left: 16px;
+        }
+
+        .outline-task {
+            margin-bottom: 8px;
+            margin-left: 32px;
+        }
+    }
+}

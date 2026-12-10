@@ -1,0 +1,33 @@
+<div class="story-map-outline" [class.open]="open()">
+    <header>
+        <h2>Story Map Outline</h2>
+        <button title="Close Story Map Outline" (click)="open.set(false)">
+            <app-icon shape="x" />
+        </button>
+    </header>
+    <nav>
+        @for (activity of activities(); track activity.id) {
+            <div class="outline-activity">
+                <a [routerLink]=[] (click)="select('activity', activity.id)">
+                    {{ activity.description }}
+                </a>
+
+                @for (step of activity.steps; track step.id) {
+                    <div class="outline-step">
+                        <a [routerLink]=[] (click)="select('step', step.id)">
+                            {{ step.description }}
+                        </a>
+
+                        @for (task of step.tasks; track task.id) {
+                            <div class="outline-task">
+                                <a [routerLink]=[] (click)="select('task', task.id)">
+                                    {{ task.description }}
+                                </a>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </nav>
+</div>
