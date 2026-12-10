@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 
-type IconShape = 'plus' | 'triangle' | 'x';
+type IconShape = 'plus' | 'question' | 'triangle' | 'x';
 type TriangleDirection = 'down' | 'left' | 'right' | 'up';
 
 @Component({

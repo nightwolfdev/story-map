@@ -1,6 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 
 import { ActivityCard } from '../activity-card/activity-card';
+import { Help } from '../help/help';
+import { Icon } from '../icon/icon';
 import { Data } from '../shared/data';
 import { EditableDirective } from '../shared/editable.directive';
 import { SelectAllDirective } from '../shared/select-all.directive';
@@ -9,7 +11,7 @@ import { StepCard } from '../step-card/step-card';
 import { TaskCard } from '../task-card/task-card';
 
 @Component({
-    imports: [ActivityCard, EditableDirective, SelectAllDirective, StepCard, TaskCard],
+    imports: [ActivityCard, EditableDirective, Icon, Help, SelectAllDirective, StepCard, TaskCard],
     selector: 'app-story-map',
     styleUrl: './story-map.scss',
     templateUrl: './story-map.html',
@@ -19,7 +21,18 @@ export class StoryMap {
     private readonly store = inject(StoryMapStore);
 
     readonly activities = this.store.activities;
+    readonly help = signal((localStorage.getItem('storyMapHelp') ?? 'true') === 'true');
     readonly title = this.store.title;
+
+    // ===== Help =====
+
+    toggleHelp() {
+        this.help.update(value => {
+            const newValue = !value;
+            localStorage.setItem('storyMapHelp', String(newValue));
+            return newValue;
+        });
+    }
 
     // ===== Data =====
 
