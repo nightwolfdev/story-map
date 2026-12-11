@@ -27,8 +27,25 @@
         <button
             title="Remove Activity"
             [disabled]="!canMoveLeft()"
-            (click)="activityRemoved.emit()">
+            (click)="confirmRemovalDialog.showModal()">
             <app-icon shape="x" />
         </button>
     </div>
 </div>
+
+<dialog #confirmRemovalDialog class="confirm-dialog">
+    <h3>Remove Activity</h3>
+    <p>Are you sure you want to remove <strong>{{ activity().description }}</strong> and all its steps and tasks?</p>
+    <p class="confirm-actions">
+        <button
+            class="cancel-button"
+            (click)="confirmRemovalDialog.close()">
+            No, Cancel
+        </button>
+        <button
+            class="remove-button"
+            (click)="activityRemoved.emit(); confirmRemovalDialog.close()">
+            Yes, Remove
+        </button>
+    </p>
+</dialog>

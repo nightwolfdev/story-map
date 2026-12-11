@@ -27,8 +27,25 @@
         <button
             title="Remove Step"
             [disabled]="!canMoveLeft()"
-            (click)="stepRemoved.emit()">
+            (click)="confirmRemovalDialog.showModal()">
             <app-icon shape="x" />
         </button>
     </div>
 </div>
+
+<dialog #confirmRemovalDialog class="confirm-dialog">
+    <h3>Remove Step</h3>
+    <p>Are you sure you want to remove <strong>{{ step().description }}</strong> and all its tasks?</p>
+    <p class="confirm-actions">
+        <button
+            class="cancel-button"
+            (click)="confirmRemovalDialog.close()">
+            No, Cancel
+        </button>
+        <button
+            class="remove-button"
+            (click)="stepRemoved.emit(); confirmRemovalDialog.close()">
+            Yes, Remove
+        </button>
+    </p>
+</dialog>
