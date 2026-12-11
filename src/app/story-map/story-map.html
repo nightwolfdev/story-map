@@ -33,13 +33,18 @@
 
         <div class="story-map-grid">
             @if (help()) {
-                <app-help />
+                <app-help
+                    animate.enter="item-enter"
+                    animate.leave="item-leave"
+                />
             }
 
             @for (activity of activities(); track activity.id; let first = $first; let last = $last) {
                 <section class="activity-group" [style.grid-template-columns]="'repeat('+(activity.steps.length || 1)+', minmax(300px, 1fr))'">
                     <app-activity-card
                         class="activity-header"
+                        animate.enter="item-enter"
+                        animate.leave="item-leave"
                         [activity]="activity"
                         [canMoveLeft]="!first"
                         [canMoveRight]="!last"
@@ -52,6 +57,8 @@
                     @for (step of activity.steps; track step.id; let first = $first; let last = $last) {
                         <div class="step-column">
                             <app-step-card
+                                animate.enter="item-enter"
+                                animate.leave="item-leave"
                                 [canMoveLeft]="!first"
                                 [canMoveRight]="!last"
                                 [step]="step"
@@ -64,6 +71,8 @@
                             <div class="task-column">
                                 @for (task of step.tasks; track task.id; let first = $first; let last = $last) {
                                     <app-task-card
+                                        animate.enter="item-enter"
+                                        animate.leave="item-leave"
                                         [canMoveDown]="!last"
                                         [canMoveUp]="!first"
                                         [task]="task"

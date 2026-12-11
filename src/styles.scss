@@ -55,3 +55,42 @@ button {
         }
     }
 }
+
+.item-enter {
+    animation: item-enter 180ms ease-out;
+}
+
+@keyframes item-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.item-leave {
+    animation: item-leave 160ms ease-in forwards;
+}
+
+@keyframes item-leave {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .item-enter,
+    .item-leave {
+        animation: none;
+    }
+}
