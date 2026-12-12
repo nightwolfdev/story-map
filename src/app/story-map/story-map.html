@@ -15,6 +15,13 @@
             </h1>
         </div>
 
+        <input
+            id="searchMap"
+            placeholder="Search map"
+            type="text"
+            (input)="search.set($any($event.target).value)"
+        />
+
         <nav>
             <button type="button" (click)="export()">Export</button>
             <button type="button" (click)="fileInput.click()">Import</button>
@@ -26,7 +33,7 @@
 
     <div class="story-map">
         <app-story-map-outline
-            [activities]="activities()"
+            [activities]="filteredActivities()"
             [(open)]="outlineOpen"
             [title]="title()"
             (selected)="onOutlineSelected($event)"
@@ -40,7 +47,7 @@
                 />
             }
 
-            @for (activity of activities(); track activity.id; let first = $first; let last = $last) {
+            @for (activity of filteredActivities(); track activity.id; let first = $first; let last = $last) {
                 <section class="activity-group" [style.grid-template-columns]="'repeat('+(activity.steps.length || 1)+', minmax(300px, 1fr))'">
                     <app-activity-card
                         class="activity-header"

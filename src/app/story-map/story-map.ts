@@ -1,4 +1,4 @@
-import { Component, DOCUMENT, inject, signal } from '@angular/core';
+import { Component, computed, DOCUMENT, inject, signal } from '@angular/core';
 
 import { ActivityCard } from '../activity-card/activity-card';
 import { Help } from '../help/help';
@@ -25,7 +25,32 @@ export class StoryMap {
     readonly activities = this.store.activities;
     readonly help = signal((localStorage.getItem('storyMapHelp') ?? 'true') === 'true');
     readonly outlineOpen = signal(false);
+    readonly search = signal<string>('');
     readonly title = this.store.title;
+
+    readonly filteredActivities = computed(() => {
+        const searchText = this.search().trim().toLowerCase();
+
+        if (!searchText) {
+            return this.activities();
+        }
+
+        return this.activities().filter(activity => {
+            const activityMatches = activity.description.toLowerCase().includes(searchText);
+
+            const stepMatches = activity.steps.some(step => {
+                const stepMatches = step.description.toLowerCase().includes(searchText);
+
+                const taskMatches = step.tasks.some(task =>
+                    task.description.toLowerCase().includes(searchText)
+                );
+
+                return stepMatches || taskMatches;
+            });
+
+            return activityMatches || stepMatches;
+        });
+    });
 
     // ===== Outline =====
 

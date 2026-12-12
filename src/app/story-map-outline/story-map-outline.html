@@ -1,20 +1,12 @@
 <div class="story-map-outline" [class.open]="open()">
     <header>
-        <div class="title">
-            <h2>{{ title() }} Outline</h2>
-            <button title="Close Story Map Outline" (click)="open.set(false)">
-                <app-icon shape="x" />
-            </button>
-        </div>
-        <input
-            id="searchOUtline"
-            placeholder="Search outline"
-            type="text"
-            (input)="search.set($any($event.target).value)"
-        />
+        <h2>{{ title() }} Outline</h2>
+        <button title="Close Story Map Outline" (click)="open.set(false)">
+            <app-icon shape="x" />
+        </button>
     </header>
     <nav>
-        @for (activity of filteredActivities(); track activity.id) {
+        @for (activity of activities(); track activity.id) {
             <div class="outline-activity">
                 <a [routerLink]=[] (click)="select('activity', activity.id)">
                     {{ activity.description }}
