@@ -21,24 +21,35 @@
     }
 
     header {
-        align-items: center;
-        display: flex;
-        flex: 0 0 auto;
-        justify-content: space-between;
+        flex-shrink: 0;
         margin-bottom: 16px;
 
-        h2 {
-            color: #190e3d;
-            font-size: medium;
-            margin: 0;
+        .title {
+            align-items: start;
+            display: flex;
+            justify-content: space-between;
+
+            h2 {
+                color: #190e3d;
+                font-size: medium;
+                margin-top: 0.25rem;
+            }
+
+            button {
+                color: #190e3d;
+
+                &:hover {
+                    background-color: #e1d7fe;
+                }
+            }
         }
 
-        button {
-            color: #190e3d;
-
-            &:hover {
-                background-color: #e1d7fe;
-            }
+        input[type=text] {
+            border: 1px solid #190e3d;
+            border-radius: 4px;
+            box-sizing: border-box;
+            padding: 4px;
+            width: 100%;
         }
     }
 
