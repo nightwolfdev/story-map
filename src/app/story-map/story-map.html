@@ -31,6 +31,14 @@
         </nav>
     </div>
 
+    <p
+        appSelectAll
+        class="objective"
+        [appEditable]="objective()"
+        [textContent]="objective()"
+        (saved)="updateObjective($event)">
+    </p>
+
     <div class="story-map">
         <app-story-map-outline
             [activities]="filteredActivities()"

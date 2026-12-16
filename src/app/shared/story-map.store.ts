@@ -8,6 +8,7 @@ export interface Activity {
 
 export interface DataExport {
     activities: Activity[];
+    objective: string;
     title: string;
     version: number;
 }
@@ -28,9 +29,11 @@ export interface Task {
 })
 export class StoryMapStore {
     private readonly _activities = signal<Activity[]>([this.newActivity()]);
+    private readonly _objective = signal<string>('Who is the story map intended for? What are they trying to accomplish? What is the outcome that should be delivered?');
     private readonly _title = signal<string>('Untitled Story Map');
 
     readonly activities = this._activities.asReadonly();
+    readonly objective = this._objective.asReadonly();
     readonly title = this._title.asReadonly();
 
     // ===== Helpers =====
@@ -44,7 +47,8 @@ export class StoryMapStore {
     }
 
     load(data: DataExport) {
-        this._activities.set(data.activities)
+        this._activities.set(data.activities);
+        this._objective.set(data.objective ?? '');
         this._title.set(data.title);
     }
 
@@ -55,6 +59,16 @@ export class StoryMapStore {
 
         if (t) {
             this._title.set(t);
+        }
+    }
+
+    // ===== Objective =====
+
+    updateObjective(objective: string) {
+        const o = objective.trim();
+
+        if (o) {
+            this._objective.set(o);
         }
     }
 

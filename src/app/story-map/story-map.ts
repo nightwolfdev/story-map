@@ -24,6 +24,7 @@ export class StoryMap {
 
     readonly activities = this.store.activities;
     readonly help = signal((localStorage.getItem('storyMapHelp') ?? 'true') === 'true');
+    readonly objective = this.store.objective;
     readonly outlineOpen = signal(false);
     readonly search = signal<string>('');
     readonly title = this.store.title;
@@ -85,7 +86,7 @@ export class StoryMap {
     // ===== Data =====
 
     export() {
-        this.data.export({ activities: this.activities(), title: this.title(), version: 1 }, this.title());
+        this.data.export({ activities: this.activities(), title: this.title(), objective: this.objective(), version: 1 }, this.title());
     }
 
     async onFileSelected(event: Event) {
@@ -109,6 +110,12 @@ export class StoryMap {
 
     updateTitle(title: string) {
         this.store.updateTitle(title);
+    }
+
+    // ===== Objective =====
+
+    updateObjective(objective: string) {
+        this.store.updateObjective(objective);
     }
 
     // ===== Activities =====
