@@ -23,6 +23,7 @@
         />
 
         <nav>
+            <button type="button" (click)="examplesDialog.showModal()">Examples</button>
             <button type="button" (click)="export()">Export</button>
             <button type="button" (click)="fileInput.click()">Import</button>
             <button title="Toggle Help" type="button" (click)="toggleHelp()">
@@ -106,6 +107,27 @@
         </div>
     </div>
 </div>
+
+<dialog #examplesDialog class="confirm-dialog">
+    <h3>Story Map Examples</h3>
+    <p>Start with an example to see how a story map is structured and use it as a starting point for your own!</p>
+    <p>NOTE: Selecting an example story map will replace your current story map. To save your current story map, <button type="button" (click)="export()" style="border: 1px solid #333">Export</button> before proceeding.</p>
+
+    <select id="story-map-examples" [ngModel]="selectedExample" (ngModelChange)="onExampleSelected($event)">
+        <option [ngValue]="null">Select an example</option>
+        @for (example of examples(); track example) {
+            <option [ngValue]="example">{{ example.title }}</option>
+        }
+    </select>
+
+    <p class="confirm-actions">
+        <button
+            class="cancel-button"
+            (click)="examplesDialog.close()">
+            Close
+        </button>
+    </p>
+</dialog>
 
 <input
     #fileInput

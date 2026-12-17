@@ -1,10 +1,12 @@
-import { Component, computed, DOCUMENT, inject, signal } from '@angular/core';
+import { Component, computed, DOCUMENT, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 import { ActivityCard } from '../activity-card/activity-card';
 import { Help } from '../help/help';
 import { Icon } from '../icon/icon';
 import { Data } from '../shared/data';
 import { EditableDirective } from '../shared/editable.directive';
+import { ExamplesStore } from '../shared/examples.store';
 import { SelectAllDirective } from '../shared/select-all.directive';
 import { DataExport, StoryMapStore } from '../shared/story-map.store';
 import { StepCard } from '../step-card/step-card';
@@ -12,7 +14,7 @@ import { StoryMapOutline } from '../story-map-outline/story-map-outline';
 import { TaskCard } from '../task-card/task-card';
 
 @Component({
-    imports: [ActivityCard, EditableDirective, Icon, Help, SelectAllDirective, StepCard, StoryMapOutline, TaskCard],
+    imports: [ActivityCard, EditableDirective, FormsModule, Icon, Help, SelectAllDirective, StepCard, StoryMapOutline, TaskCard],
     selector: 'app-story-map',
     styleUrl: './story-map.scss',
     templateUrl: './story-map.html',
@@ -20,14 +22,18 @@ import { TaskCard } from '../task-card/task-card';
 export class StoryMap {
     private readonly data = inject(Data);
     private readonly document = inject(DOCUMENT);
-    private readonly store = inject(StoryMapStore);
+    private readonly examplesStore = inject(ExamplesStore);
+    private readonly storyMapStore = inject(StoryMapStore);
 
-    readonly activities = this.store.activities;
+    private readonly examplesDialog = viewChild.required<ElementRef<HTMLDialogElement>>('examplesDialog');
+
+    readonly activities = this.storyMapStore.activities;
+    readonly examples = this.examplesStore.examples;
     readonly help = signal((localStorage.getItem('storyMapHelp') ?? 'true') === 'true');
-    readonly objective = this.store.objective;
+    readonly objective = this.storyMapStore.objective;
     readonly outlineOpen = signal(false);
     readonly search = signal<string>('');
-    readonly title = this.store.title;
+    readonly title = this.storyMapStore.title;
 
     readonly filteredActivities = computed(() => {
         const searchText = this.search().trim().toLowerCase();
@@ -52,6 +58,8 @@ export class StoryMap {
             return activityMatches || stepMatches;
         });
     });
+
+    selectedExample: DataExport | null = null;
 
     // ===== Outline =====
 
@@ -89,6 +97,14 @@ export class StoryMap {
         this.data.export({ activities: this.activities(), title: this.title(), objective: this.objective(), version: 1 }, this.title());
     }
 
+    onExampleSelected(example: DataExport) {
+        if (example) {
+            this.storyMapStore.load(example);
+            this.selectedExample = null;
+            this.examplesDialog().nativeElement.close();
+        }
+    }
+
     async onFileSelected(event: Event) {
         const input = event.target as HTMLInputElement;
         const file = input.files?.[0];
@@ -97,7 +113,7 @@ export class StoryMap {
 
         try {
             const data = await this.data.import(file);
-            this.store.load(data as DataExport);
+            this.storyMapStore.load(data as DataExport);
         } catch (e) {
             alert(`Sorry, unable to import file:\n${e}`);
             console.error('Unable to import file.', e);
@@ -109,69 +125,69 @@ export class StoryMap {
     // ===== Title =====
 
     updateTitle(title: string) {
-        this.store.updateTitle(title);
+        this.storyMapStore.updateTitle(title);
     }
 
     // ===== Objective =====
 
     updateObjective(objective: string) {
-        this.store.updateObjective(objective);
+        this.storyMapStore.updateObjective(objective);
     }
 
     // ===== Activities =====
 
     addActivity() {
-        const activity = this.store.addActivity();
+        const activity = this.storyMapStore.addActivity();
         this.scrollIntoView('activity', activity.id);
     }
 
     moveActivity(activityId: string, direction: -1 | 1) {
-        this.store.moveActivity(activityId, direction);
+        this.storyMapStore.moveActivity(activityId, direction);
     }
 
     removeActivity(id: string) {
-        this.store.removeActivity(id);
+        this.storyMapStore.removeActivity(id);
     }
 
     updateActivity(activityId: string, description: string) {
-        this.store.updateActivity(activityId, description);
+        this.storyMapStore.updateActivity(activityId, description);
     }
 
     // ===== Steps =====
 
     addStep(activityId: string) {
-        const step = this.store.addStep(activityId);
+        const step = this.storyMapStore.addStep(activityId);
         this.scrollIntoView('step', step.id);
     }
 
     moveStep(activityId: string, taskId: string, direction: -1 | 1) {
-        this.store.moveStep(activityId, taskId, direction);
+        this.storyMapStore.moveStep(activityId, taskId, direction);
     }
 
     removeStep(activityId: string, taskId: string) {
-        this.store.removeStep(activityId, taskId);
+        this.storyMapStore.removeStep(activityId, taskId);
     }
 
     updateStep(activityId: string, taskId: string, description: string) {
-        this.store.updateStep(activityId, taskId, description);
+        this.storyMapStore.updateStep(activityId, taskId, description);
     }
 
     // ===== Tasks =====
 
     addTask(activityId: string, stepId: string) {
-        const task = this.store.addTask(activityId, stepId);
+        const task = this.storyMapStore.addTask(activityId, stepId);
         this.scrollIntoView('task', task.id);
     }
 
     moveTask(activityId: string, stepId: string, taskId: string, direction: -1 | 1) {
-        this.store.moveTask(activityId, stepId, taskId, direction);
+        this.storyMapStore.moveTask(activityId, stepId, taskId, direction);
     }
 
     removeTask(activityId: string, stepId: string, taskId: string) {
-        this.store.removeTask(activityId, stepId, taskId);
+        this.storyMapStore.removeTask(activityId, stepId, taskId);
     }
 
     updateTask(activityId: string, stepId: string, taskId: string, description: string) {
-        this.store.updateTask(activityId, stepId, taskId, description);
+        this.storyMapStore.updateTask(activityId, stepId, taskId, description);
     }
 }
